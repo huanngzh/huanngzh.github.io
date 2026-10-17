@@ -12,12 +12,32 @@ body {
 	margin: 0;
 }
 */
-html {
-  background-color: #eeeeee; 
+/* 排版
+ * Google Sans Flex 是可变字体，正文和标题共用，
+ * 层次靠字重和光学尺寸，不再单独上衬线。中文它不覆盖，落到后面的
+ * PingFang / 雅黑。离线或被墙时整条回退到系统字体栈。 */
+:root {
+  --font-sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo,
+               Consolas, "Liberation Mono", monospace;
 }
 
-body { 
-  font-family: Georgia, serif;
+html {
+  background-color: #eeeeee;
+}
+
+body {
+  font-family: var(--font-sans);
+  /* 正文锁在小光学尺寸。不写 wght 轴：font-variation-settings 里一旦
+     带了 wght，就会盖掉全站的 font-weight，加粗和各处字重全部失效。 */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 18;
+  font-weight: 430;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   color: #000;
   background-color: #ffffff; 
   text-align:left; /* for IE */
@@ -71,7 +91,7 @@ tt {
 
 pre, tt {
 	font-size: 90%;
-	font-family: monaco, monospace;
+	font-family: var(--font-mono);
 }
 
 a, a > tt {
@@ -134,6 +154,16 @@ strong {
 	font-weight: bold;
 }
 
+
+h1, h2, h3 {
+	font-family: var(--font-sans);
+	/* 这里的标题只有 20-26px，不是 Eden 首页那种 54px 大标题，所以不走它的
+	   500 / opsz 72：大光学尺寸在这个字号下笔画会显细。改成小一档的 opsz
+	   配 700，章节名才压得住。只锁 opsz，字重仍由 font-weight 决定。 */
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	font-variation-settings: "opsz" 24;
+}
 
 h1, h2 {
 	color: #527bbd;
@@ -318,6 +348,25 @@ span.comment, span.comment > *, span.string, span.string > * {
 
 @media print {
 	#layout-menu { display: none; }
+}
+
+/* 窄屏：50px 的左右内边距在手机上吃掉太多宽度 */
+@media (max-width: 760px) {
+	body {
+		padding-left: 20px;
+		padding-right: 20px;
+		margin-top: 12px;
+		margin-bottom: 12px;
+	}
+
+	#layout-content {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	h1 {
+		font-size: 150%;
+	}
 }
 
 #fwtitle {

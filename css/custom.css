@@ -1,8 +1,89 @@
+/* Scrollable lists (news, honors) */
+.scroll-panel {
+    max-height: 200px;
+    overflow: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #c5cdd8 transparent;
+}
+
+.scroll-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-panel::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 4px 0;
+}
+
+.scroll-panel::-webkit-scrollbar-thumb {
+    background: #c5cdd8;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+}
+
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+    background: #8aa0c0;
+}
+
+.scroll-panel ul {
+    margin-top: 0.2em;
+    margin-bottom: 0.4em;
+}
+
+/* Publication filters, same look as the header links */
+.pub-filters {
+    margin: 6px 0 14px;
+}
+
+.pub-filters button {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: #76839b;
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 0;
+    margin: 0 2px 0 0;
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.pub-filters button:hover {
+    color: #224b8d;
+}
+
+.pub-filters button.active {
+    color: #224b8d;
+    font-weight: 600;
+    border-bottom-color: #224b8d;
+}
+
+.pub-group {
+    display: none;
+}
+
+.pub-group.active {
+    display: block;
+}
+
 /* Publication section styles */
 .publication-info, .publication-img {
     padding: 10px;
     padding-top: 15px;
     padding-bottom: 15px;
+}
+
+/* Fixed image column so every teaser lines up on both edges, and both cells
+   start at the top instead of floating to the vertical centre. */
+.tbPublications .publication-img {
+    width: 200px;
+    vertical-align: top;
+}
+
+.tbPublications .publication-text {
+    vertical-align: top;
 }
 
 .publication-text {
@@ -52,98 +133,95 @@
 }
 
 .publication-intro {
+    font-size: 15px;
     padding-top: 8px;
 }
 
-.publication-highlight {
-    background-color: #ffffdf;
+/* Highlighted entries: a left accent rule reads cleaner than a block of
+   background colour, and stays legible when two of them sit next to each other. */
+.publication-highlight > td:first-child {
+    border-left: 3px solid #456fc3;
 }
 
-/* Section header styles */
-.section-header {
+.publication-highlight > td {
+    background-color: #f7f9fd;
+}
+
+/* Teaser images */
+.publication-img img.teaser {
     width: 100%;
-    background-color: #f8f9fa;
-    padding: 5px 0;
-    margin: 10px 0;
-    text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-    color: #000000;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 180px;
+    border-radius: 4px;
+    border: 1px solid #e3e6ea;
+    box-shadow: 0 2px 8px rgba(20, 30, 50, 0.12);
 }
 
-/* Grid layout styles */
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    margin: 20px 0;
-}
+/* Narrow screens: both tables are layout tables, so collapse their cells into
+   a single column instead of letting the text get squeezed beside the image. */
+@media (max-width: 760px) {
+    .profile-header,
+    .profile-header tbody,
+    .profile-header tr,
+    .profile-header td,
+    .tbPublications,
+    .tbPublications tbody,
+    .tbPublications tr,
+    .tbPublications td {
+        display: block;
+        width: auto;
+    }
 
-.project-card {
-    background-color: #ffffff;
-    border: 1px solid #e1e4e8;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    transition: box-shadow 0.3s ease, transform 0.2s ease;
-}
+    .profile-header tr {
+        display: flex;
+        flex-direction: column;
+    }
 
-.project-card:hover {
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    transform: translateY(-2px);
-}
+    /* Photo above the name on mobile, like a profile card. */
+    .profile-header .profile-photo {
+        order: -1;
+        margin-bottom: 18px;
+    }
 
-.project-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
+    .profile-header .profile-photo img {
+        width: 128px;
+        border-radius: 6px;
+    }
 
-.project-title {
-    color: #527bbd;
-    font-weight: bold;
-    font-size: 16px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-}
+    .tbPublications tr {
+        padding-bottom: 10px;
+    }
 
-.project-title:hover {
-    text-decoration: underline;
-}
+    .tbPublications .publication-img {
+        width: auto;
+        padding-bottom: 4px;
+    }
 
-.project-stars {
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-    color: #586069;
-}
+    .publication-img img.teaser {
+        max-width: 100%;
+    }
 
-.project-stars .star-icon {
-    margin-right: 4px;
-    color: #f9c23c;
-}
+    .publication-text {
+        padding-left: 0;
+        padding-right: 0;
+    }
 
-.project-description {
-    color: #586069;
-    font-size: 14px;
-    line-height: 1.4;
-    margin-bottom: 12px;
-}
+    .publication-info, .publication-img {
+        padding-left: 0;
+        padding-right: 0;
+    }
 
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
+    .publication-links {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
 
-.tech-tag {
-    background-color: #f1f8ff;
-    color: #0366d6;
-    padding: 3px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-    border: 1px solid #c8e1ff;
+    /* The accent rule becomes a full-width left border on the stacked card. */
+    .publication-highlight > td:first-child {
+        border-left: none;
+    }
+
+    .publication-highlight {
+        border-left: 3px solid #456fc3;
+        padding-left: 12px;
+    }
 }
