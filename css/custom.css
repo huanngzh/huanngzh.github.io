@@ -60,12 +60,8 @@
     border-bottom-color: #224b8d;
 }
 
-.pub-group {
+#selected-publications tr[hidden] {
     display: none;
-}
-
-.pub-group.active {
-    display: block;
 }
 
 /* Publication section styles */
