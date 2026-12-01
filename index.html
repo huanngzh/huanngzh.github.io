@@ -222,8 +222,9 @@
         <h2>Selected Publications</h2>
 
         <div class="pub-filters">
-            <button type="button" class="active" data-pub="3dgen">[3D Generation]</button>
-            <button type="button" data-pub="videogen">[Video Generation]</button>
+            <button type="button" class="active" data-pub="all" aria-pressed="true">[ALL]</button>
+            <button type="button" data-pub="3dgen" aria-pressed="false">[3D Generation]</button>
+            <button type="button" data-pub="videogen" aria-pressed="false">[Video Generation]</button>
         </div>
 
         <div class="pub-group active" id="pub-3dgen">
@@ -390,9 +391,33 @@
         </table>
         </div>
 
-        <div class="pub-group" id="pub-videogen">
+        <div class="pub-group active" id="pub-videogen">
         <table class="tbPublications" width="100%" cellspacing="0">
             <tbody>
+                <tr style="width: 100%;">
+                    <td width="20%" class="publication-img">
+                        <div class="container">
+                            <img src="./files/teasers/memorenderer.jpg" width="180px" class="teaser"
+                                alt="MemoRenderer title over a collage of rendered scenes">
+                        </div>
+                    </td>
+                    <td class="publication-text">
+                        <div class="publication-info">
+                            <div class="publication-title">MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory</div>
+                            <div class="publication-authors">Ming Lin*, Li Yin*, <b>Zehuan Huang</b>†, Yuzhen Wang, Yang-Tian Sun, Haoran Feng, Jianyi Zhang, Zhenghao Song, Hongxing Fan, Yan-Pei Cao, Lu Sheng</div>
+                            <div class="publication-venue">Preprint</div>
+                            <div class="publication-links">
+                                <div class="links-container">
+                                    <a href="https://dantargaryen.github.io/memorenderer-project-page/" target="_blank" rel="noopener">[Project Page]</a> /
+                                    <a href="https://arxiv.org/abs/2611.37359" target="_blank" rel="noopener">[Paper]</a> /
+                                    <a href="https://github.com/DanTargaryen/MemoRenderer" target="_blank" rel="noopener">[Code]</a>
+                                </div>
+                            </div>
+                            <div class="publication-intro"><u>TL;DR:</u> Retrieves geometry-aligned visual memories to keep generated worlds visually consistent across revisits.</div>
+                        </div>
+                    </td>
+                </tr>
+
                 <tr style="width: 100%;">
                     <td width="20%" class="publication-img">
                         <div class="container">
@@ -486,14 +511,17 @@
     <script>
         (function () {
             var buttons = document.querySelectorAll(".pub-filters button");
+            var groups = document.querySelectorAll(".pub-group");
             buttons.forEach(function (button) {
                 button.addEventListener("click", function () {
                     var target = button.getAttribute("data-pub");
                     buttons.forEach(function (item) {
-                        item.classList.toggle("active", item === button);
+                        var selected = item === button;
+                        item.classList.toggle("active", selected);
+                        item.setAttribute("aria-pressed", selected);
                     });
-                    document.querySelectorAll(".pub-group").forEach(function (group) {
-                        group.classList.toggle("active", group.id === "pub-" + target);
+                    groups.forEach(function (group) {
+                        group.classList.toggle("active", target === "all" || group.id === "pub-" + target);
                     });
                 });
             });
